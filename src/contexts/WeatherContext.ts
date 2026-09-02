@@ -5,7 +5,9 @@ export interface WeatherContextValue {
   cities: City[];
   findCities: (name:string) => void;
   cityForecast: (id: number) => void;
+  clearSearch: () => void;
   forecast:Forecast | null;
+  selectedCityId: number | null;
   error:string;
   loadingMessage: string
 }
