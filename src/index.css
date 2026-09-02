@@ -67,11 +67,72 @@ input {
   font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
-.city-input {
-  width: 100%;
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
   margin-top: var(--space-4);
   margin-bottom: var(--space-5);
-  padding: var(--space-3);
+}
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-icon {
+  position: absolute;
+  left: var(--space-3);
+  width: 1.125rem;
+  height: 1.125rem;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.search-clear {
+  position: absolute;
+  right: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  transition: color var(--transition), background var(--transition);
+}
+.search-clear:hover:not(:disabled) {
+  color: var(--color-text);
+  background: var(--color-border);
+}
+.search-submit {
+  padding: var(--space-3) var(--space-5);
+  font-weight: 500;
+  cursor: pointer;
+  color: #fff;
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  transition: background var(--transition), border-color var(--transition);
+}
+.search-submit:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+.search-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.city-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-6) var(--space-3) 2.5rem;
   color: inherit;
   background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
@@ -89,7 +150,9 @@ input {
   cursor: not-allowed;
 }
 .city-input:focus-visible,
-.city-option:focus-visible {
+.city-option:focus-visible,
+.search-clear:focus-visible,
+.search-submit:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -155,6 +218,9 @@ input {
   .weather-card {
     margin: var(--space-4) auto;
     padding: var(--space-4);
+  }
+  .search-form {
+    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {
