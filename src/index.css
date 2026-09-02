@@ -51,7 +51,7 @@ input {
   font: inherit;
 }
 .weather-card {
-  width: min(38rem, calc(100% - 2rem));
+  width: min(64rem, calc(100% - 2rem));
   margin: var(--space-6) auto;
   padding: var(--space-6);
   background: var(--color-surface);
@@ -69,12 +69,31 @@ input {
   font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
+.weather-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "busca previsao"
+    "cidades previsao";
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-5);
+}
+.search-panel {
+  grid-area: busca;
+}
+.city-panel {
+  grid-area: cidades;
+}
+.forecast-panel {
+  display: flex;
+  flex-direction: column;
+  grid-area: previsao;
+}
 .search-form {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: var(--space-2);
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-5);
 }
 .search-field {
   position: relative;
@@ -160,7 +179,7 @@ input {
 }
 .message {
   min-height: 1.25rem;
-  margin: var(--space-4) 0;
+  margin: var(--space-3) 0 0;
   padding: var(--space-3);
   font-size: 0.9375rem;
   color: var(--color-text-muted);
@@ -181,7 +200,7 @@ input {
 .city-list {
   display: grid;
   gap: var(--space-2);
-  max-height: 17rem;
+  max-height: min(24rem, 60vh);
   margin: 0;
   padding: 3px;
   overflow-y: auto;
@@ -239,7 +258,9 @@ input {
   opacity: 0.55;
 }
 .forecast {
-  margin-top: var(--space-5);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 .forecast h2 {
   margin: 0 0 var(--space-3);
@@ -247,7 +268,9 @@ input {
 }
 .forecast-day {
   display: grid;
+  flex: 1;
   gap: var(--space-4);
+  align-content: center;
   justify-items: center;
   padding: var(--space-5);
   text-align: center;
@@ -316,12 +339,53 @@ input {
 .forecast-date::first-letter {
   text-transform: uppercase;
 }
+.forecast-empty {
+  display: grid;
+  flex: 1;
+  gap: var(--space-3);
+  place-content: center;
+  justify-items: center;
+  min-height: 12rem;
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface-alt);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+.forecast-empty p {
+  max-width: 16rem;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+.forecast-empty-icon {
+  width: 3rem;
+  height: 3rem;
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .uv-chip {
   padding: var(--space-1) var(--space-2);
   font-size: 0.75rem;
   color: var(--color-accent-strong);
   background: var(--color-accent-soft);
   border-radius: 999px;
+}
+@media (max-width: 760px) {
+  .weather-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "busca"
+      "previsao"
+      "cidades";
+  }
+  .forecast-empty {
+    min-height: 8rem;
+  }
 }
 @media (max-width: 640px) {
   .weather-card {
