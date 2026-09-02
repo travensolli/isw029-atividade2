@@ -7,6 +7,7 @@ export interface City {
 
 export interface DailyForecast {
     data: string;
+    condicao: string;
     condicao_desc: string;
     min: number;
     max: number;

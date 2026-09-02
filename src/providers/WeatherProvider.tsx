@@ -12,6 +12,7 @@ export default function WeatherProvider({ children }: WeatherProviderProps) {
 
     const [cities, setCities] = useState<City[]>([]);
     const [forecast, setForecast] = useState<Forecast | null>(null);
+    const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const [error, setError] = useState("");
     const [loadingMessage, setLoadingMessage] = useState("");
 
@@ -22,6 +23,7 @@ export default function WeatherProvider({ children }: WeatherProviderProps) {
             setError("");
             setCities([]);
             setForecast(null);
+            setSelectedCityId(null);
 
             const foundCities = await searchCities(name);
             setCities(foundCities);
@@ -38,6 +40,8 @@ export default function WeatherProvider({ children }: WeatherProviderProps) {
 
             setLoadingMessage("Buscando previsão...");
             setError("");
+            setForecast(null);
+            setSelectedCityId(id);
 
             const lista = await getForecast(id);
             setForecast(lista);
@@ -48,12 +52,22 @@ export default function WeatherProvider({ children }: WeatherProviderProps) {
         }
     }
 
+
+    function clearSearch() {
+        setCities([]);
+        setForecast(null);
+        setSelectedCityId(null);
+        setError("");
+    }
+
     return <WeatherContext.Provider
         value={{
             cities,
             findCities,
             cityForecast,
+            clearSearch,
             forecast,
+            selectedCityId,
             error,
             loadingMessage
         }}
