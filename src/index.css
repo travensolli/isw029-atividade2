@@ -13,6 +13,8 @@
   --color-accent-soft: #e8f0f9;
   --color-danger: #b42318;
   --color-danger-soft: #fdecea;
+  --color-cold: #3b82f6;
+  --color-warm: #f59e0b;
 
   /* raio */
   --radius-sm: 6px;
@@ -244,18 +246,91 @@ input {
   font-size: 1.25rem;
 }
 .forecast-day {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
   padding: var(--space-5);
+  text-align: center;
   background: var(--color-surface-alt);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 }
-.forecast-day p {
-  margin: var(--space-3) 0;
+.forecast-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forecast-condition {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.temp-range {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+}
+.temp-value {
+  display: grid;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.temp-value small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.temp-range-track {
+  position: relative;
+  height: 0.5rem;
+  background: var(--color-border);
+  border-radius: 999px;
+}
+.temp-range-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--fill-start);
+  right: calc(100% - var(--fill-end));
+  min-width: 0.5rem;
+  background: linear-gradient(90deg, var(--color-cold), var(--color-warm));
+  border-radius: 999px;
+}
+.forecast-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.forecast-date::first-letter {
+  text-transform: uppercase;
+}
+.uv-chip {
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.75rem;
+  color: var(--color-accent-strong);
+  background: var(--color-accent-soft);
+  border-radius: 999px;
 }
 @media (max-width: 640px) {
   .weather-card {
     margin: var(--space-4) auto;
     padding: var(--space-4);
+  }
+  .forecast-icon {
+    width: 3.5rem;
+    height: 3.5rem;
   }
   .search-form {
     grid-template-columns: 1fr;
