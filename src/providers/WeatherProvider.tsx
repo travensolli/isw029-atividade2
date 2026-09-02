@@ -27,8 +27,8 @@ export default function WeatherProvider({ children }: WeatherProviderProps) {
 
             const foundCities = await searchCities(name);
             setCities(foundCities);
-        } catch (e: any) {
-            setError(e.message);
+        } catch (e) {
+            setError(errorMessage(e));
         } finally {
             setLoadingMessage("");
         }
@@ -45,8 +45,8 @@ export default function WeatherProvider({ children }: WeatherProviderProps) {
 
             const lista = await getForecast(id);
             setForecast(lista);
-        } catch (e: any) {
-            setError(e.message);
+        } catch (e) {
+            setError(errorMessage(e));
         } finally {
             setLoadingMessage("");
         }
@@ -74,4 +74,9 @@ export default function WeatherProvider({ children }: WeatherProviderProps) {
         >
         {children}
     </WeatherContext.Provider>
+}
+
+
+function errorMessage(e: unknown) {
+    return e instanceof Error ? e.message : "Não foi possível concluir a requisição.";
 }
