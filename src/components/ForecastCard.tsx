@@ -10,7 +10,10 @@ export default function ForecastCard() {
     const { forecast } = useWeather();
 
     if (!forecast || forecast.clima.length === 0) {
-        return null;
+        return <div className="forecast-empty">
+            <WeatherIcon condicao="" className="forecast-empty-icon" />
+            <p>Escolha uma cidade para ver a previsão do tempo.</p>
+        </div>;
     }
 
     const today = forecast.clima[0];
